@@ -90,13 +90,13 @@ void ShowUsage ( )
     }
 
     _tprintf (_T("Examples:\n"));
-    _tprintf (_T("   dcomperm -da set redmond\\t-miken permit"));
+    _tprintf (_T("   dcompermex -da set redmond\\t-miken permit"));
     if(!fLegacy) _tprintf (_T(" level:r\n")); else _tprintf (_T("\n"));
-    _tprintf (_T("   dcomperm -dl set redmond\\jdoe deny"));
+    _tprintf (_T("   dcompermex -dl set redmond\\jdoe deny"));
     if(!fLegacy) _tprintf (_T(" level:rl,ra\n")); else _tprintf (_T("\n"));
-    _tprintf (_T("   dcomperm -aa {12345678-1234-1234-1234-00aa00bbf7c7} list\n"));
-    _tprintf (_T("   dcomperm -al {12345678-1234-1234-1234-00aa00bbf7c7} remove redmond\\t-miken\n"));
-    _tprintf (_T("   dcomperm -runas {12345678-1234-1234-1234-00aa00bbf7c7} redmond\\jdoe password\n"));
+    _tprintf (_T("   dcompermex -aa {12345678-1234-1234-1234-00aa00bbf7c7} list\n"));
+    _tprintf (_T("   dcompermex -al {12345678-1234-1234-1234-00aa00bbf7c7} remove redmond\\t-miken\n"));
+    _tprintf (_T("   dcompermex -runas {12345678-1234-1234-1234-00aa00bbf7c7} redmond\\jdoe password\n"));
 
     exit (0);
 }
