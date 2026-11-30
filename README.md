@@ -138,6 +138,7 @@ If you need to run on older versions of Windows, use release 2.0.3 or older.
 * Fix issue where changing permissions crashed if they were stored without an owner or group, for example by a script using an SDDL string.
 * Errors and wrong usage now give a non-zero exit code (the Windows error code for errors), so scripts and installers can detect failures.
 * Removed the keypress prompt in the usage help, which could make unattended runs with wrong arguments hang.
+* Extra arguments to set are now reported as wrong usage, instead of making it ignore the level and set all rights.
 * Migrated build configuration to Visual Studio 2026 / MSVC Build Tools 14.50.
 * Raised minimum supported Windows version to Windows 10 / Server 2016 (previously Vista / Server 2008), as required by the new build tools.
 * Minor improvement in usage help text.

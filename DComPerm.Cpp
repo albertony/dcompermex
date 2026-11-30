@@ -250,7 +250,7 @@ void HandleMachineAccessOption (
 
     if (_tcsicmp (pptszArgv [2], _T("SET")) == 0)
     {
-        if (cArgs < 5) ShowWrongUsage(_T("Invalid number of arguments."));
+        if (cArgs < 5 || cArgs > 6) ShowWrongUsage(_T("Invalid number of arguments."));
 
         if(cArgs == 6) 
         {
@@ -334,7 +334,7 @@ void HandleMachineLaunchAndActivateOption (
 
     if (_tcsicmp (pptszArgv [2], _T("SET")) == 0)
     {
-        if (cArgs < 5) ShowWrongUsage(_T("Invalid number of arguments."));
+        if (cArgs < 5 || cArgs > 6) ShowWrongUsage(_T("Invalid number of arguments."));
 
         if(cArgs == 6) 
         {
@@ -417,7 +417,7 @@ void HandleDefaultAccessOption (
 
     if (_tcsicmp (pptszArgv [2], _T("SET")) == 0)
     {
-        if (cArgs < 5) ShowWrongUsage (_T("Invalid number of arguments."));
+        if (cArgs < 5 || cArgs > 6) ShowWrongUsage (_T("Invalid number of arguments."));
 
         if(cArgs == 6) 
         {
@@ -498,7 +498,7 @@ void HandleDefaultLaunchOption (
 
     if (_tcsicmp (pptszArgv [2], _T("SET")) == 0)
     {
-        if (cArgs < 5) ShowWrongUsage (_T("Invalid number of arguments."));
+        if (cArgs < 5 || cArgs > 6) ShowWrongUsage (_T("Invalid number of arguments."));
 
         if(cArgs == 6) 
         {
@@ -613,7 +613,7 @@ void HandleApplicationAccessOption (
 
     if (_tcsicmp (pptszArgv [3], _T("SET")) == 0)
     {
-         if (cArgs < 6) ShowWrongUsage (_T("Invalid number of arguments."));
+         if (cArgs < 6 || cArgs > 7) ShowWrongUsage (_T("Invalid number of arguments."));
 
         if(cArgs == 7) 
         {
@@ -726,7 +726,7 @@ void HandleApplicationLaunchAndActivateOption (
 
     if (_tcsicmp (pptszArgv [3], _T("SET")) == 0)
     {
-        if (cArgs < 6) ShowWrongUsage (_T("Invalid number of arguments."));
+        if (cArgs < 6 || cArgs > 7) ShowWrongUsage (_T("Invalid number of arguments."));
 
         if(cArgs == 7) 
         {
