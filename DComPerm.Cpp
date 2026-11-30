@@ -807,7 +807,7 @@ void HandleRunAsOption (
             Error (_T("ERROR: Cannot get RunAs registry value."), dwReturnValue);
         }
 
-        dwReturnValue = GetRunAsPassword(pptszArgv[2], tszPassword);
+        dwReturnValue = GetRunAsPassword(tszAppID, tszPassword);
         if (dwReturnValue == ERROR_SUCCESS)
         {
             _tprintf (_T("Password: %s\n"), tszPassword);
@@ -841,7 +841,7 @@ void HandleRunAsOption (
                 Error (_T("ERROR: Cannot remove RunAs registry value."), dwReturnValue);
             }
 
-            dwReturnValue = RemoveRunAsPassword(pptszArgv[2]);
+            dwReturnValue = RemoveRunAsPassword(tszAppID);
             if(dwReturnValue == ERROR_FILE_NOT_FOUND)
             {
                 dwReturnValue = ERROR_SUCCESS;
@@ -855,7 +855,7 @@ void HandleRunAsOption (
         {
             if (_tcsicmp (pptszArgv[3], _T("INTERACTIVE USER")) == 0)
             {
-                dwReturnValue = RemoveRunAsPassword(pptszArgv[2]);
+                dwReturnValue = RemoveRunAsPassword(tszAppID);
                 if(dwReturnValue == ERROR_FILE_NOT_FOUND)
                 {
                     dwReturnValue = ERROR_SUCCESS;
@@ -869,7 +869,7 @@ void HandleRunAsOption (
             {
                 if (cArgs < 5) ShowWrongUsage (_T("Invalid number of arguments."));
 
-                dwReturnValue = SetRunAsPassword (pptszArgv[2], pptszArgv[3], pptszArgv[4]);
+                dwReturnValue = SetRunAsPassword (tszAppID, pptszArgv[3], pptszArgv[4]);
                 if (dwReturnValue != ERROR_SUCCESS)
                 {
                     Error (_T("ERROR: Cannot set RunAs password."), dwReturnValue);
