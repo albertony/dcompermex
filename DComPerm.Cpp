@@ -243,7 +243,7 @@ void HandleMachineAccessOption (
         dwReturnValue = ListMachineAccessACL(fXml);
         if (dwReturnValue != ERROR_SUCCESS)
         {
-            Error (_T("ERROR: Cannot list default access permission list."), dwReturnValue);
+            Error (_T("ERROR: Cannot list machine access permission list."), dwReturnValue);
         }
         return;
     }
@@ -326,7 +326,7 @@ void HandleMachineLaunchAndActivateOption (
 
         if (dwReturnValue != ERROR_SUCCESS)
         {
-            Error (_T("ERROR: Cannot list default launch ACL."), dwReturnValue);
+            Error (_T("ERROR: Cannot list machine launch ACL."), dwReturnValue);
         }
 
         return;
@@ -569,7 +569,11 @@ void HandleApplicationAccessOption (
         if (cArgs < 4) ShowWrongUsage (_T("Invalid number of arguments."));
         BOOL fXml = cArgs > 4 && _tcsicmp (pptszArgv[4], _T("XML")) == 0;
         if (!fXml) _tprintf (_T("Access permission list for AppID %s:\n\n"), pptszArgv[2]);
-        ListAppIDAccessACL (pptszArgv[2], fXml);
+        dwReturnValue = ListAppIDAccessACL (pptszArgv[2], fXml);
+        if (dwReturnValue != ERROR_SUCCESS)
+        {
+            Error (_T("ERROR: Cannot list application access permission list."), dwReturnValue);
+        }
         return;
     }
     else if (_tcsicmp (pptszArgv[3], _T("DEFAULT")) == 0)
@@ -678,7 +682,11 @@ void HandleApplicationLaunchAndActivateOption (
         if (cArgs < 4) ShowWrongUsage (_T("Invalid number of arguments.\n"));
         BOOL fXml = cArgs > 4 && _tcsicmp (pptszArgv[4], _T("XML")) == 0;
         if (!fXml) _tprintf (_T("Launch permission list for AppID %s:\n\n"), pptszArgv[2]);
-        ListAppIDLaunchACL (pptszArgv[2], fXml);
+        dwReturnValue = ListAppIDLaunchACL (pptszArgv[2], fXml);
+        if (dwReturnValue != ERROR_SUCCESS)
+        {
+            Error (_T("ERROR: Cannot list application launch permission list."), dwReturnValue);
+        }
         return;
     }
     else if (_tcsicmp (pptszArgv[3], _T("DEFAULT")) == 0)

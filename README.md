@@ -134,6 +134,7 @@ If you need to run on older versions of Windows, use release 2.0.3 or older.
 * Fix issue where the runas password was stored, retrieved and removed under the wrong name when the AppID was specified without curly braces.
 * Fix issue where anonymous users lost their default local access when machine access permissions were set for the first time.
 * Fix issue where setting application permissions to none crashed instead of reporting an error, for example when not run as administrator.
+* Fix issue where listing permissions could show the default permissions followed by an error, or show the default permissions when they could not be read.
 * Migrated build configuration to Visual Studio 2026 / MSVC Build Tools 14.50.
 * Raised minimum supported Windows version to Windows 10 / Server 2016 (previously Vista / Server 2008), as required by the new build tools.
 * Minor improvement in usage help text.

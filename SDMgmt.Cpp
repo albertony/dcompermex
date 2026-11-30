@@ -630,14 +630,17 @@ DWORD ListNamedValueSD (
 
     dwReturnValue = GetNamedValueSD (hkeyRoot, tszKeyName, tszValueName, &pSD, NULL);
 
-    if (dwReturnValue != ERROR_SUCCESS)
+    if (dwReturnValue == ERROR_FILE_NOT_FOUND)
     {
         if (fXml)
             _tprintf (_T("<permissions default=\"true\"/>\n"));
         else
             _tprintf (_T("<Using Default Permissions>\n"));
+        dwReturnValue = ERROR_SUCCESS;
         goto CLEANUP;
     }
+
+    if (dwReturnValue != ERROR_SUCCESS) goto CLEANUP;
 
     if (!GetSecurityDescriptorDacl (pSD, &fPresent, &dacl, &fDefaultDACL))
     {
