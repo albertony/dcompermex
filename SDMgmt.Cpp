@@ -312,7 +312,7 @@ DWORD SetAclDefaults(
         dwReturnValue = AddAccessAllowedACEToACL (ppDacl, 
                                                   COM_RIGHTS_EXECUTE_LOCAL | 
                                                   COM_RIGHTS_EXECUTE, 
-                                                  _T("Everyone"));
+                                                  _T("Anonymous"));
 
 
         if(dwReturnValue != ERROR_SUCCESS) goto CLEANUP;
