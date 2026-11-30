@@ -21,7 +21,9 @@
  * DESCRIPTION: 
 \*---------------------------------------------------------------------------*/
 
-void ShowUsage ( )
+void ShowUsage (
+    int nExitCode
+    )
 {
     BOOL fLegacy = IsLegacySecurityModel();
 
@@ -98,14 +100,14 @@ void ShowUsage ( )
     _tprintf (_T("   dcompermex -al {12345678-1234-1234-1234-00aa00bbf7c7} remove redmond\\t-miken\n"));
     _tprintf (_T("   dcompermex -runas {12345678-1234-1234-1234-00aa00bbf7c7} redmond\\jdoe password\n"));
 
-    exit (0);
+    exit (nExitCode);
 }
 
 void ShowHelp ( )
 {
     _tprintf (_T("%s: %s\n"), _T(PRODUCT_NAME), _T(APPLICATION_DESCRIPTION));
     _tprintf(_T("Version %s\n\n"), _T(PRODUCT_VERSION_STRING));
-    ShowUsage ();
+    ShowUsage (0);
 }
 
 void ShowWrongUsage (
@@ -113,7 +115,7 @@ void ShowWrongUsage (
     )
 {
     _tprintf (_T("%s\n"), tszErrorString);
-    ShowUsage();
+    ShowUsage (1);
 }
 
 void ShowVersion ()
@@ -133,7 +135,7 @@ void Error (
     TCHAR tszMessageBuffer [SIZE_MSG_BUFFER] = {0};
 
     _tprintf (_T("%s\n%s"), tszErrorMessage, SystemMessage (tszMessageBuffer,  RTL_NUMBER_OF(tszMessageBuffer), dwErrorCode));
-    exit (0);
+    exit (dwErrorCode ? (int) dwErrorCode : 1);
 }
 
 

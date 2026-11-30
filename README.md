@@ -136,6 +136,7 @@ If you need to run on older versions of Windows, use release 2.0.3 or older.
 * Fix issue where setting application permissions to none crashed instead of reporting an error, for example when not run as administrator.
 * Fix issue where listing permissions could show the default permissions followed by an error, or show the default permissions when they could not be read.
 * Fix issue where changing permissions crashed if they were stored without an owner or group, for example by a script using an SDDL string.
+* Errors and wrong usage now give a non-zero exit code (the Windows error code for errors), so scripts and installers can detect failures.
 * Migrated build configuration to Visual Studio 2026 / MSVC Build Tools 14.50.
 * Raised minimum supported Windows version to Windows 10 / Server 2016 (previously Vista / Server 2008), as required by the new build tools.
 * Minor improvement in usage help text.
