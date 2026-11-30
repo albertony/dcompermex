@@ -445,7 +445,7 @@ DWORD MakeSDAbsolute (
         goto CLEANUP;
     }
 
-    cbOwnerSID = GetLengthSid (psidOwner);
+    cbOwnerSID = psidOwner ? GetLengthSid (psidOwner) : 0;
 
     // Get Group
     if (!GetSecurityDescriptorGroup (psidOld, &psidGroup, &fSystemDefault))
@@ -454,7 +454,7 @@ DWORD MakeSDAbsolute (
         goto CLEANUP;
     }
 
-    cbGroupSID = GetLengthSid (psidGroup);
+    cbGroupSID = psidGroup ? GetLengthSid (psidGroup) : 0;
 
     // Do the conversion
     cbDescriptor = 0;
