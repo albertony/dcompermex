@@ -988,6 +988,8 @@ DWORD ClearNamedValueSD (
     dwReturnValue = GetNamedValueSD (hkeyRoot, tszKeyName, tszValueName, &pSD, &fNewSD);
 
     // Get security descriptor from registry or create a new one
+    if (dwReturnValue != ERROR_SUCCESS) goto CLEANUP;
+
     if (!GetSecurityDescriptorDacl (pSD, &fPresent, &pDacl, &fDefaultDACL))
     {
         dwReturnValue = GetLastError();
