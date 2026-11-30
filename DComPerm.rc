@@ -1,0 +1,42 @@
+// Version information resource, using the macros in DComPerm_rc.h. Edit it as text, not
+// with the Visual Studio resource editor, which would replace the macros with their values.
+#include "DComPerm_rc.h"
+#include "winres.h"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+// Code page of narrow strings, such as the copyright sign in VERSION_COPYRIGHT
+#pragma code_page(1252)
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION VERSION_MAJOR,VERSION_MINOR,VERSION_PATCH,VERSION_BUILD
+PRODUCTVERSION VERSION_MAJOR,VERSION_MINOR,VERSION_PATCH,VERSION_BUILD
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+#ifdef _DEBUG
+FILEFLAGS VS_FF_DEBUG
+#else
+FILEFLAGS 0
+#endif
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0" // English (United States), Unicode
+        BEGIN
+            VALUE "CompanyName", COMPANY_NAME
+            VALUE "CompanyWeb", COMPANY_WEB
+            VALUE "FileVersion", FILE_VERSION_STRING
+            VALUE "LegalCopyright", VERSION_COPYRIGHT
+            VALUE "ProductName", PRODUCT_NAME
+            VALUE "ProductVersion", PRODUCT_VERSION_STRING
+            VALUE "OriginalFilename", APPLICATION_FILENAME
+            VALUE "FileDescription", APPLICATION_DESCRIPTION
+            VALUE "InternalName", APPLICATION_NAME
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200 // English (United States), Unicode
+    END
+END

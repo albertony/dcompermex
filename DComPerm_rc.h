@@ -4,14 +4,12 @@
 #define APPLICATION_NAME "DComPermEx"
 #define APPLICATION_FILENAME APPLICATION_NAME ".exe"
 #define APPLICATION_DESCRIPTION "DCOM permission command line utility"
+#define VERSION_COPYRIGHT "Copyright \xA9 2026 Albertony"
 
 #define VERSION_MAJOR 2
 #define VERSION_MINOR 0
 #define VERSION_PATCH 3
 #define VERSION_BUILD 0
-
-#define STRINGIFY_INDIRECT(x) #x
-#define STRINGIFY(x) STRINGIFY_INDIRECT(x)
 
 #define STRINGIFY_INDIRECT(x) #x
 #define STRINGIFY(x) STRINGIFY_INDIRECT(x)
