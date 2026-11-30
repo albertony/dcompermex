@@ -66,10 +66,6 @@ void ShowUsage (
     _tprintf (_T("   -al <AppID> list [xml]\n"));
     _tprintf (_T("       Modify or list the launch permission list for a specific AppID\n\n"));
 
-    _tprintf (_T("Press any key to continue. . ."));
-    _getch();
-    _tprintf (_T("\n\n"));
-
     _tprintf (_T("   -runas <AppID>\n"));
     _tprintf (_T("   -runas <AppID> <Principal Name> <Password>\n"));
     _tprintf (_T("   -runas <AppID> \"Interactive User\"\n"));
