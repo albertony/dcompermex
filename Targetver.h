@@ -1,8 +1,8 @@
 #pragma once
-// Currently building with Windows 8.1 SDK (and also with the standard platform toolset,
-// not the Windows XP compatible variant) which means Windows Vista / Server 2008 is
-// minimum possible supported Windows version. Setting _WIN32_WINNT to 0x0600 ensuring
-// this (Vista/Server 2008) is our actual minimum.
+// Building with the Visual Studio 2026 platform toolset (v145, MSVC Build Tools 14.50),
+// which only supports targeting Windows 10 / Server 2016 or newer. Setting _WIN32_WINNT
+// to 0x0A00 (Windows 10) makes the SDK headers declare only the APIs available there,
+// so the code cannot use anything newer by accident.
 #include <winsdkver.h>
-#define _WIN32_WINNT 0x0600
+#define _WIN32_WINNT 0x0A00
 #include <SDKDDKVer.h>

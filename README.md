@@ -69,6 +69,11 @@ and even then; please use with care!
 
 ### Changelog
 
+#### Release 2.0.4
+
+* Migrated build configuration to Visual Studio 2026 / MSVC Build Tools 14.50.
+* Raised minimum supported Windows version to Windows 10 / Server 2016 (previously Vista / Server 2008), as required by the new build tools.
+
 #### Release 2.0.3
 
 * Automatically remove stored runas password when setting Interactive or Launching user.
@@ -103,7 +108,9 @@ even then use with care!
 System requirements
 ===================
 
-The current build configuration mean Windows Vista and Server 2008 (or newer) are supported.
+The current build configuration means Windows 10 and Windows Server 2016 (or newer) are supported.
+This is the minimum for applications built with Visual Studio 2026 (MSVC Build Tools 14.50).
+If you need to run on older versions of Windows, use release 2.0.3 or older.
 
 Usage
 =====
