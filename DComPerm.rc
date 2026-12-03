@@ -1,12 +1,12 @@
 // Version information resource, using the macros in DComPerm_rc.h. Edit it as text, not
 // with the Visual Studio resource editor, which would replace the macros with their values.
 #include "DComPerm_rc.h"
-#include "winres.h"
+#include <winres.h>
 
-LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
 // Code page of narrow strings, such as the copyright sign in VERSION_COPYRIGHT
 #pragma code_page(1252)
 
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
 VS_VERSION_INFO VERSIONINFO
 FILEVERSION VERSION_MAJOR,VERSION_MINOR,VERSION_PATCH,VERSION_BUILD
 PRODUCTVERSION VERSION_MAJOR,VERSION_MINOR,VERSION_PATCH,VERSION_BUILD
