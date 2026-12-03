@@ -189,4 +189,4 @@ for basic introduction to the source code.
 
 ## License
 
-All code is licensed under MIT License.
+Licensed under the [MIT License](LICENSE), like the Microsoft sample it is based on.
